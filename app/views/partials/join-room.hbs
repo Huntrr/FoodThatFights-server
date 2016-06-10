@@ -1,0 +1,24 @@
+<!--
+#game-code   : the roomID
+#join-button : join #game-code on press of this
+-->
+
+<div class="container">
+  <div class="jumbotron">
+    <h1>Food that Fights <small>(v{{version}} - {{versionName}})</h1>
+    <p>Enter a GAME CODE to join the fight.</p>
+  </div>
+    <div class="input-group input-group-lg">
+      <span class="input-group-addon">
+        <span class="glyphicon glyphicon-console" aria-hidden="true"></span>
+      </span>
+
+      <input type="text" maxlength="5" style="text-transform:uppercase; text-align:center;" class="form-control" id="game-code">
+
+      <span class="input-group-btn">
+        <button class="btn btn-default" type="button" id="join-button">Join!</button>
+      </span>
+    </div>
+</div>
+
+{{> footer}}
