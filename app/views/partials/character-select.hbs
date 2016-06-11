@@ -3,7 +3,8 @@
 #name-field          : player's name
 #options-button      : go to options menu
 #start-button        : go to level selection
-#select-{{slug}}     : select character on click
+.select              : select {{id}} on click
+#{{slug}}     : select character on click
 -->
 
 <div class="container">
@@ -12,7 +13,7 @@
     <p>Current pick: <strong id="character-selection"></strong></p>
   </div>
   <div class="center">
-    <div class="input-group input-group-lg" style="margin-bottom: 10px">
+    <div class="input-group input-group-lg" id="name-input" style="margin-bottom: 10px">
       <span class="input-group-addon">
         Name:
       </span>
@@ -29,7 +30,7 @@
     <div class="flex-container">
         {{#each characters}}
           <div class="flex-item">
-            <a class="thumbnail" id="select-{{slug}}">
+            <a class="thumbnail select" id="{{slug}}" data-name="{{name}}">
               <img src="{{profile}}" alt="{{name}}">
               <div class="caption">
                 <h3>"{{name}}" the {{food}}</h3>

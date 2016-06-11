@@ -1,1 +1,229 @@
-console.log('HI');
+import $ from 'jquery';
+import _ from 'underscore';
+
+console.log('script enter');
+
+const socket = io.connect('http://localhost:3000');
+
+let code = '';
+
+let screen = 'join-room';
+let screens = [
+  'join-room',
+  'character-select',
+  'game-options',
+  'room-select',
+  'controller'
+];
+
+socket.on('hello?', (data) => {
+  console.log('connection achieved');
+  socket.emit('hello, i am a player!');
+});
+
+let host = false;
+
+$(() => {
+  console.log('boop');
+  let update = () => {
+    if(host) {
+      $('#operator-menu').show();
+    } else {
+      $('#operator-menu').hide();
+    }
+
+    _.each(screens, (s) => s != screen ? $(`#${s}`).css('display', 'none') : 0);
+    $(`#${screen}`).css('display', 'block');
+  }
+
+  let changeScreen = (newScreen) => {
+    screen = newScreen;
+    update();
+  }
+
+  // CLICK HANDLERS
+  
+  /* ---------------
+   *   join-room
+   * --------------- */
+  $('#join-button').click(() => {
+    $('#game-code').trigger('submit');
+  });
+
+  $('#game-code').bind('submit', (e) => {
+    socket.emit('JOIN CODE', {
+      code: $('#game-code').val(),
+      name: $('#name-field').val()
+    });
+  });
+
+  $('#game-code').on('keydown', function(e) {
+    if(e.keyCode == 13) {
+      $('#game-code').trigger('submit');
+    }
+  });
+
+  
+  /* ----------------
+   * character-select
+   * ---------------- */
+  $('#name-field').change(() => {
+    socket.emit('BROADCAST', {
+      type: 'NAME PLAYER',
+      name: $('#name-field').val()
+    });
+  });
+
+  $('#options-button').click(() => {
+    changeScreen('game-options');
+  });
+
+  $('.select').click(function() {
+    socket.emit('BROADCAST', {
+      type: 'CHAR PLAYER',
+      slug: $(this).attr('id')
+    });
+
+    $('#character-selection').text($(this).data('name'));
+  });
+
+  $('#start-button').click(() => {
+    socket.emit('BROADCAST', {
+      type: 'GOTO LEVEL',
+    });
+  });
+  
+
+  /* --------------
+   *    options
+   * -------------- */
+  let checked = (s) => $(s).is(":checked");
+
+  $('.option-back-button').click(() => {
+    changeScreen('character-select');
+  });
+
+  let updateOption = (option, value) => {
+    socket.emit('BROADCAST', {
+      type: 'OPTION',
+      option: option,
+      value: value
+    });
+  }
+
+  let updateTeams = () => updateOption('teams', checked('#checkbox-teams'));
+
+  let updateCondiments = () => {
+    updateOption('condiments', checked('#checkbox-condiments'));
+  }
+
+  let updateStock = () => {
+    if(checked('#checkbox-stock')) {
+      // finite stock
+      $('#number-stock').prop('disabled', false);
+      updateOption('stock', $('#number-stock').val());
+    } else {
+      // infinite stock
+      $('#number-stock').prop('disabled', true);
+      updateOption('stock', 0);
+    }
+  }
+
+  let updateTime = () => {
+    if(checked('#checkbox-time')) {
+      // finite stock
+      $('#number-time').prop('disabled', false);
+      updateOption('time', $('#number-time').val());
+    } else {
+      // infinite stock
+      $('#number-time').prop('disabled', true);
+      updateOption('time', 0);
+    }
+  }
+
+  let updateDamage = () => {
+    updateOption('damageRatio', $('#number-damage').val());
+  }
+
+  let updateLevel = () => updateOption('level', $('#select-stage').val());
+
+  let updateMode = () => updateOption('mode', $('#select-mode').val());
+    
+
+  $('#checkbox-teams').change(updateTeams);
+  $('#checkbox-stock').change(updateStock);
+  $('#number-stock').change(updateStock);
+  $('#checkbox-time').change(updateTime);
+  $('#number-time').change(updateTime);
+  $('#number-damage').change(updateDamage);
+  $('#checkbox-condiments').change(updateCondiments);
+  $('#select-stage').change(updateLevel);
+  $('#select-mode').change(updateMode);
+
+
+
+  /* ----------------
+   *   level-select
+   * ---------------- */
+  $('.back-button').click(() => {
+    socket.emit('BROADCAST', {
+      type: 'GOTO CHAR'
+    });
+  });
+
+  $('.pick-level').click(function() {
+    socket.emit('BROADCAST', {
+      type: 'LEVEL SELECT',
+      slug: $(this).attr('id')
+    });
+
+    $('#level-selection').text($(this).data('name'));
+  });
+
+  $('.fight-button').click(() => {
+    socket.emit('BROADCAST', {
+      type: 'START',
+    });
+  });
+  
+
+  // SOCKET HANDLERS
+  socket.on('ERROR', (data) => {
+    $('#errors').append(`<div class="alert alert-danger alert-dismissible"><button type="button" class="close" data-dismiss="alert">&times;</button><strong>Whoops!</strong> ${data.message}</div>`);
+  });
+
+  socket.on('JOIN ACCEPT', (data) => {
+    code = data['code'];
+    changeScreen('character-select');
+  });
+
+  socket.on('UPDATE LEVEL', (data) => {
+    $('#level-selection').text(data.name);
+  });
+
+  socket.on('MAKE HOST', (data) => {
+    host = true;
+    updateLevel();
+    updateTime();
+    updateDamage();
+    updateMode();
+    updateTeams();
+    updateCondiments();
+    updateStock();
+    update();
+  });
+
+  socket.on('NAME VALID', (data) => {
+    $('#name-input').addClass('has-success');
+    $('#name-input').removeClass('has-error');
+  });
+
+  socket.on('NAME TAKEN', (data) => {
+    $('#name-input').addClass('has-error');
+    $('#name-input').removeClass('has-success');
+  });
+
+  socket.on('GOTO', (data) => {
+    changeScreen(data.screen);
+  });
+});

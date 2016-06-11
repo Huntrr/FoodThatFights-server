@@ -24,6 +24,7 @@
     "babel-cli": "^6.9.0",
     "express": "^4.13.4",
     "express-hbs": "^1.0.1",
+    "jquery": "^3.0.0",
     "moniker": "^0.1.2",
     "socket.io": "^1.4.6",
     "underscore": "^1.8.3"

@@ -21,8 +21,8 @@
     <div class="row">
       <div class="col-centered col-xs-9 col-md-6">
         <div class="well well-lg" style="margin-top: 20px;">
-            <h5>Teams</h5>
-            <input type="checkbox" class="form-control" id="checkbox-teams" unchecked>
+            <h5>Teams (not yet implemented)</h5>
+            <input type="checkbox" class="form-control" id="checkbox-teams" unchecked disabled>
           
             <h5 class="option-label">Stock</h5>
             <div class="input-group">
@@ -40,8 +40,8 @@
               <input type="number" class="form-control" min=1 max=99 id="number-time" disabled>
             </div>
 
-            <h5 class="option-label">Game Mode</h5>
-            <select id="select-mode" class="form-control">
+            <h5 class="option-label">Game Mode (not yet implemented)</h5>
+            <select id="select-mode" class="form-control" disabled>
               <option value="dm">Deathmatch</option>
               <option value="ctf">Capture the Bag</option>
               <option value="koth">King of the Dill</option>
@@ -55,11 +55,12 @@
               </span>
             </div>
 
-            <h5 class="option-label">Enable Condiments</h5>
+            <h5 class="option-label">Enable Condiments (not yet implemented)</h5>
             <input type="checkbox" class="form-control" id="checkbox-condiments" checked>
 
             <h5 class="option-label">Level Selection</h5>
             <select id="select-stage" class="form-control">
+              <option value="all">All Pick</option>
               <option value="host">Host Picks</option>
               <option value="winner">Winner Picks</option>
               <option value="loser">Loser Picks</option>
@@ -70,10 +71,11 @@
       </div>
     </div>
 
-    <button type="button" style="margin-bottom:15px;" class="back-button btn btn-default btn-lg">Back</button>
+    <button type="button" style="margin-bottom:15px;" class="option-back-button btn btn-default btn-lg">Back</button>
   </div>
 </div>
 
+<!--
 <script>
   $("#checkbox-teams").bootstrapSwitch();
   $("#checkbox-stock").bootstrapSwitch();
@@ -82,5 +84,5 @@
 
   $(".hacky-move-uppy .bootstrap-switch").css('margin-top', -7);
 </script>
-
+-->
 {{> footer}}
