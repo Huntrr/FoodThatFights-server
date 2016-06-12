@@ -1,9 +1,13 @@
 import $ from 'jquery';
 import _ from 'underscore';
+import controller from './controller.js'
+import {ControllerChangeCharacter, ControllerDraw} from './canvas.js'
 
 console.log('script enter');
 
-const socket = io.connect('http://localhost:3000');
+const hostname = window.location.hostname;
+const port = window.location.port;
+const socket = io.connect(`http://${hostname}:${port}`);
 
 let code = '';
 
@@ -84,6 +88,7 @@ $(() => {
       slug: $(this).attr('id')
     });
 
+    ControllerChangeCharacter($(this).attr('id'));
     $('#character-selection').text($(this).data('name'));
   });
 
@@ -104,6 +109,10 @@ $(() => {
   });
 
   let updateOption = (option, value) => {
+    if (typeof(Storage) !== "undefined") {
+      localStorage.setItem(option, value);
+    } 
+
     socket.emit('BROADCAST', {
       type: 'OPTION',
       option: option,
@@ -226,4 +235,53 @@ $(() => {
   socket.on('GOTO', (data) => {
     changeScreen(data.screen);
   });
+
+
+  // controller handoff
+  controller($, socket);
+  ControllerDraw();
+  changeScreen('controller');
+
+
+  // load settings from config (so the game options = the options of the host's
+  // last game
+  if (typeof(Storage) !== "undefined") {
+    let teams = JSON.parse(localStorage.getItem('teams'));
+    let stock = localStorage.getItem('stock');
+    let time = localStorage.getItem('time');
+    let mode = localStorage.getItem('mode');
+    let damage = localStorage.getItem('damageRatio');
+    let condiments = JSON.parse(localStorage.getItem('condiments'));
+    let selection = localStorage.getItem('level');
+
+    if(teams !== null) {
+      $('#checkbox-teams').prop('checked', teams);
+    }
+
+    if(stock !== null) {
+      $('#checkbox-stock').prop('checked', stock > 0);
+      $('#number-stock').val(stock);
+    }
+
+    if(time !== null) {
+      $('#checkbox-time').prop('checked', time > 0);
+      $('#number-time').val(time);
+    }
+
+    if(mode !== null) {
+      $('#select-mode').val(mode);
+    }
+
+    if(damage !== null) {
+      $('#number-damage').val(damage);
+    }
+
+    if(condiments !== null) {
+      $('#checkbox-condiments').prop('checked', condiments);
+    }
+
+    if(selection !== null) {
+      $('#select-stage').val(selection);
+    }
+  }
 });

@@ -2,7 +2,7 @@ import _ from 'underscore';
 
 // this is a placeholder adapter for something real
 // like a mongodb instance that can assign/manage gamecodes
-const CODE_LENGTH = 5;
+const CODE_LENGTH = 2;
 
 let codes = [];
 const isCodeInUse = _.partial(_.contains, codes);
