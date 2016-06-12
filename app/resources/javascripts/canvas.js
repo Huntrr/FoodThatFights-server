@@ -18,15 +18,14 @@ export let ControllerChangeCharacter = (slug) => {
   // redraw a background given the character
 }
 
-  // no jquery on this page
-  // it wouldn't really matter, at all, but i want to be able to lift
-  // the controller out, independently of the rest of the app's dependencies
-  var canvas = document.getElementById('canvas'),
-    ctx = canvas.getContext('2d');
+// no jquery on this page
+// it wouldn't really matter, at all, but i want to be able to lift
+// the controller out, independently of the rest of the app's dependencies
+var canvas = document.getElementById('canvas'),
+  ctx = canvas.getContext('2d');
 
 export let ControllerDraw = () => {
   window.addEventListener('resize', resizeCanvas, false);
-
 
   // FOR IOS SAFARI
   window.addEventListener('orientationchange', function () {

@@ -238,7 +238,7 @@ $(() => {
 
 
   // controller handoff
-  controller($, socket);
+  controller(socket);
   ControllerDraw();
   changeScreen('controller');
 
