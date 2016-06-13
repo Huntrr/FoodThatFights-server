@@ -54,7 +54,6 @@ export let ControllerDraw = () => {
 
 
   function draw() {
-    console.log(inverse);
     let rect = (xi, yi, xf, yf) => {
       if(!inverse) {
         if(upside) {

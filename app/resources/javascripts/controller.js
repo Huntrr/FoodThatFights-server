@@ -1,12 +1,9 @@
 import {GetAction, rerender} from './canvas.js';
+import {SendUpdate} from './networker.js';
 import _ from 'underscore';
 
 const debug = true;
 
-let socket = {
-  emit() { console.log('not ready'); },
-  on() { console.log('not ready'); }
-};
 let state = {};
 
 let mouseDown = false;
@@ -170,16 +167,12 @@ let update = (data) => {
     if(state.interval) {
       ctx.fillText(`interval = ${state.interval}`, 10, window.innerHeight / 2 + 80);
     }
-
-    for(let i = 0; i < len; i++) {
-      ctx.fillRect(can[i].x, can[i].y, 5, 5);
-    }
   }
 
+  SendUpdate(state);
 }
 
 
-export default function(s) {
-  socket = s;
-  console.log(socket.emit);
+export default function(socket) {
+  // i don't think i need to do anything here;
 }

@@ -5,6 +5,7 @@ import _ from 'underscore';
 const CODE_LENGTH = 2;
 
 let codes = [];
+let servers = {};
 const isCodeInUse = _.partial(_.contains, codes);
 
 const alphanumeric = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ';
@@ -22,14 +23,23 @@ export function releaseCode(code) {
   codes = _.without(codes, code);
 }
 
-export function getNewCode() {
+export function getNewCode(id) {
   let code;
   do {
     code = randAlphanumeric(CODE_LENGTH);
   } while(isCodeInUse(code));
 
   codes.push(code);
+  servers[code] = id;
   return code;
 }
 
 export const isValidCode = isCodeInUse;
+
+export function getServerId(code) {
+  return servers[code];
+}
+
+export function setServerId(code, id) {
+  servers[code] = id;
+}

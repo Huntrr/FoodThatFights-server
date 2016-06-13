@@ -1,7 +1,9 @@
 import $ from 'jquery';
 import _ from 'underscore';
-import controller from './controller.js'
-import {ControllerChangeCharacter, ControllerDraw} from './canvas.js'
+
+import controller from './controller.js';
+import {ControllerChangeCharacter, ControllerDraw} from './canvas.js';
+import {InitNetwork} from './networker.js';
 
 console.log('script enter');
 
@@ -28,7 +30,6 @@ socket.on('hello?', (data) => {
 let host = false;
 
 $(() => {
-  console.log('boop');
   let update = () => {
     if(host) {
       $('#operator-menu').show();
@@ -42,6 +43,11 @@ $(() => {
 
   let changeScreen = (newScreen) => {
     screen = newScreen;
+
+    if(screen === 'controller') {
+      InitNetwork(socket);
+    }
+
     update();
   }
 
@@ -240,7 +246,6 @@ $(() => {
   // controller handoff
   controller(socket);
   ControllerDraw();
-  changeScreen('controller');
 
 
   // load settings from config (so the game options = the options of the host's

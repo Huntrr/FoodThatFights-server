@@ -1,4 +1,4 @@
-import {isValidCode} from './../util/gameCodeGenerator';
+import {isValidCode, getServerId} from './../util/gameCodeGenerator';
 
 let code = '';
 
@@ -23,6 +23,19 @@ export function handleClient (io, socket) {
     console.log(data);
     data['id'] = socket.id;
     io.to(code).emit(data['type'], data);
+  });
+
+  socket.on('WHISPER', (data) => {
+    //console.log(`[${code}] client ${socket.id} sent whisper of:`);
+    //console.log(data);
+    data['id'] = socket.id;
+    io.to(getServerId(code)).emit(data['type'], data);
+  });
+  
+  socket.on('WEBRTC SIGNAL', (data) => {
+    console.log(`[${code}] Got WEBRTC SIGNAL from client ${socket.id}, forwarding to server`);
+    data['id'] = socket.id;
+    io.to(getServerId(code)).emit('WEBRTC SIGNAL', data);
   });
 
   socket.on('disconnect', () => {
