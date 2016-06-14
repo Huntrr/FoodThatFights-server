@@ -2,7 +2,7 @@ import _ from 'underscore';
 
 // this is a placeholder adapter for something real
 // like a mongodb instance that can assign/manage gamecodes
-const CODE_LENGTH = 2;
+const MIN_CODE_LENGTH = 1;
 
 let codes = [];
 let servers = {};
@@ -25,8 +25,10 @@ export function releaseCode(code) {
 
 export function getNewCode(id) {
   let code;
+  let length = MIN_CODE_LENGTH;
   do {
-    code = randAlphanumeric(CODE_LENGTH);
+    code = randAlphanumeric(length);
+    length++;
   } while(isCodeInUse(code));
 
   codes.push(code);
