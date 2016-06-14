@@ -15,9 +15,9 @@
       <button type="button" class="fight-button btn btn-primary btn-lg">Fight!</button>
   </div>
 
-    <div class="flex-container">
+    <div class="flex-container" id="level-container">
         {{#each levels}}
-          <div class="flex-item">
+          <div class="flex-item level-item">
             <a class="pick-level thumbnail" id="{{slug}}" data-name="{{name}}">
               <img src="{{image}}" alt="{{name}}">
               <div class="caption">

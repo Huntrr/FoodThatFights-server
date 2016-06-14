@@ -46,6 +46,9 @@ h1 small {
   display: -webkit-flex;
   display: flex;
 
+  flex-wrap: wrap;
+  flex-direction: row;
+
   -webkit-flex-flow: row wrap;
   flex-flow: row wrap;
   justify-content: flex-start;
@@ -53,7 +56,7 @@ h1 small {
 
 .flex-item {
   padding: 5px;
-  max-width: 50%;
+  max-width: 80px;
   margin-top: 10px;
 
   text-align: center;

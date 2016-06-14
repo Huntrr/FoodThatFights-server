@@ -30,6 +30,13 @@ socket.on('hello?', (data) => {
 let host = false;
 
 $(() => {
+  let updateFlex = () => {
+    $('.character-item').css('max-width', $('#character-container').innerWidth() / 2);
+    $('.level-item').css('max-width', $('#level-container').innerWidth() / 2);
+  }
+  updateFlex();
+  $(window).on('resize', updateFlex);
+
   let update = () => {
     if(host) {
       $('#operator-menu').show();
@@ -39,6 +46,7 @@ $(() => {
 
     _.each(screens, (s) => s != screen ? $(`#${s}`).css('display', 'none') : 0);
     $(`#${screen}`).css('display', 'block');
+    updateFlex();
   }
 
   let changeScreen = (newScreen) => {
@@ -50,6 +58,7 @@ $(() => {
 
     update();
   }
+
 
   // CLICK HANDLERS
   
