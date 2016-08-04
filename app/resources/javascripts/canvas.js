@@ -5,7 +5,7 @@ const BR = "#00FF00"; //green
 const C  = "#00FFFF";
 
 const VERTICAL_SIZE = 0.5;
-const HORIZONTAL_SIZE = 0.4;
+const HORIZONTAL_SIZE = 0.3;
 let y1;
 let x1;
 let x2;
