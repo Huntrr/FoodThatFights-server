@@ -1,7 +1,7 @@
 {
   "name": "food-that-fights-waiter",
-  "version": "0.1.0",
-  "versionName": "Anxious Almond",
+  "version": "0.2.0",
+  "versionName": "Anxious Apricot",
   "description": "Server application for Food (that) Fights game. Handles mobile phone controller input.",
   "main": "server.js",
   "private": true,
