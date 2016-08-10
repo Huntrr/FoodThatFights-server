@@ -27,8 +27,16 @@
 
   </div>
 
+    <h5 class="option-label">Color (team if teams are enabled)</h5>
+    <select id="select-color" class="form-control">
+      {{#each colors}}
+      <option value="{{val}}">{{label}}</option>
+      {{/each}}
+    </select>
+
+    <h5 class="option-label">Character</h5>
     <div class="flex-container" id="character-container">
-        {{#each characters}}
+        <!--{{#each characters}}
           <div class="flex-item character-item">
             <a class="thumbnail select" id="{{slug}}" data-name="{{name}}">
               <img src="{{profile}}" alt="{{name}}">
@@ -37,7 +45,7 @@
               </div>
             </a>
           </div>
-        {{/each}}
+          {{/each}}-->
     </div>
 </div>
 

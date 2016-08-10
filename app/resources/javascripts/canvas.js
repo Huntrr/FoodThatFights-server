@@ -14,8 +14,23 @@ let height;
 let inverse;
 let upside = window.orientation == 90;
 
+let realTL = TL;
+let realBL = BL;
+let realTR = TR;
+let realBR = BR;
+let realC = C;
 export let ControllerChangeCharacter = (slug) => {
   // redraw a background given the character
+  realTL = TL;
+  realBL = BL;
+  realTR = TR;
+  realBR = BR;
+  realC = C;
+
+  if(slug === 'hotdog' || slug === 'mango') {
+    realBL = TL; // full red on left side
+    realTR = BR; // full green on other
+  }
 }
 
 // no jquery on this page
@@ -66,19 +81,19 @@ export let ControllerDraw = () => {
       }
     }
 
-    ctx.fillStyle = TL;
+    ctx.fillStyle = realTL;
     rect(0, 0, x1, y1);
 
-    ctx.fillStyle = BL;
+    ctx.fillStyle = realBL;
     rect(0, y1, x1, height);
 
-    ctx.fillStyle = C;
+    ctx.fillStyle = realC;
     rect(x1, 0, x2, height);
 
-    ctx.fillStyle = TR;
+    ctx.fillStyle = realTR;
     rect(x2, 0, width, y1);
 
-    ctx.fillStyle = BR;
+    ctx.fillStyle = realBR;
     rect(x2, y1, width, height);
   }
 }

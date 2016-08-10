@@ -3,8 +3,7 @@ import express from 'express';
 import Moniker from 'moniker';
 import _ from 'underscore';
 
-import characters from './../game/characters';
-import levels from './../game/levels';
+import colors from './../game/colors';
 
 /* CONSTANTS */
 const router = express.Router();
@@ -19,7 +18,12 @@ let randomName = () => _.map(names.choose().split('-'),
 
 /* SCRIPT */
 router.get('/', function(req, res) {
-  res.render('index', {randomName, characters, levels});
+  res.render('index', {
+    randomName,
+    colors: _.map(colors, (c) => {
+      return {val: c.toLowerCase(), label: c.toUpperCase()};
+    })
+  });
 });
 
 

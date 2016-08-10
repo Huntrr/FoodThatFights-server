@@ -12,7 +12,11 @@ export function handleClient (io, socket) {
       code = data['code'];
       socket.emit('JOIN ACCEPT', {code});
       socket.join(code);
-      io.to(code).emit('ADD PLAYER', {name: data['name'], id: socket.id});
+      io.to(code).emit('ADD PLAYER', {
+        name: data['name'],
+        color: data['color'],
+        id: socket.id
+      });
     } else {
       socket.emit('ERROR', {message: 'Invalid game code'});
     }

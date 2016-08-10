@@ -11,6 +11,10 @@ const hostname = window.location.hostname;
 const port = window.location.port;
 const socket = io.connect(`http://${hostname}:${port}`);
 
+let levels = {};
+let curLevel = '';
+let characters = {};
+let curChar = '';
 let code = '';
 
 let screen = 'join-room';
@@ -30,6 +34,11 @@ socket.on('hello?', (data) => {
 let host = false;
 
 $(() => {
+  // RANDOMLY SELECT A COLOR AT START
+  let $options = $("#select-color > option");
+  let random = Math.floor($options.length * (Math.random() % 1));
+  $options.attr('selected',false).eq(random).attr('selected',true);
+
   let updateFlex = () => {
     $('.character-item').css('max-width', $('#character-container').innerWidth() / 2);
     $('.level-item').css('max-width', $('#level-container').innerWidth() / 2);
@@ -72,7 +81,8 @@ $(() => {
   $('#game-code').bind('submit', (e) => {
     socket.emit('JOIN CODE', {
       code: $('#game-code').val(),
-      name: $('#name-field').val()
+      name: $('#name-field').val(),
+      color: $('#select-color').val().toLowerCase()
     });
   });
 
@@ -97,7 +107,8 @@ $(() => {
     changeScreen('game-options');
   });
 
-  $('.select').click(function() {
+  /*
+   $('.select').click(function() {
     socket.emit('BROADCAST', {
       type: 'CHAR PLAYER',
       slug: $(this).attr('id')
@@ -106,12 +117,22 @@ $(() => {
     ControllerChangeCharacter($(this).attr('id'));
     $('#character-selection').text($(this).data('name'));
   });
+  */
 
   $('#start-button').click(() => {
     socket.emit('BROADCAST', {
       type: 'GOTO LEVEL',
     });
   });
+
+  let selectColor = () => {
+    socket.emit('BROADCAST', {
+      type: 'COLOR PLAYER',
+      color: $('#select-color').val().toLowerCase()
+    });
+  };
+
+  $('#select-color').change(selectColor);
   
 
   /* --------------
@@ -195,6 +216,7 @@ $(() => {
     });
   });
 
+  /*
   $('.pick-level').click(function() {
     socket.emit('BROADCAST', {
       type: 'LEVEL SELECT',
@@ -203,6 +225,7 @@ $(() => {
 
     $('#level-selection').text($(this).data('name'));
   });
+ */
 
   $('.fight-button').click(() => {
     socket.emit('BROADCAST', {
@@ -223,6 +246,12 @@ $(() => {
 
   socket.on('UPDATE LEVEL', (data) => {
     $('#level-selection').text(data.name);
+    if(curLevel != '') {
+      levels[curLevel].removeClass('selected');
+    }
+    curLevel = data['slug'];
+
+    levels[curLevel].addClass('selected');
   });
 
   socket.on('MAKE HOST', (data) => {
@@ -249,6 +278,76 @@ $(() => {
 
   socket.on('GOTO', (data) => {
     changeScreen(data.screen);
+  });
+
+  socket.on('CLEAR DATA', (data) => {
+    levels = {};
+    characters = {};
+    $('#character-container').html('');
+    $('#level-container').html('');
+  });
+
+  socket.on('NEW LEVEL', (data) => {
+    let html = `
+          <div class="flex-item level-item">
+            <a class="pick-level thumbnail" id="${data['slug']}" data-name="${data['name']}">
+              <img src="img/level/${data['slug']}.png" alt="${data['name']}">
+              <div class="caption">
+                <h3>${data['name']}</h3>
+              </div>
+            </a>
+          </div>`
+    let $new = $(html);
+    $('#level-container').append($new);
+
+    $new.click(function() {
+      socket.emit('BROADCAST', {
+        type: 'LEVEL SELECT',
+        slug: data['slug']
+      });
+
+      $('#level-selection').text(data['name']);
+      if(curLevel != '') {
+        levels[curLevel].removeClass('selected');
+      }
+      $new.addClass('selected');
+      curLevel = data['slug']
+    });
+
+    levels[data['slug']] = $new;
+  });
+
+
+  socket.on('NEW CHARACTER', (data) => {
+    let html = `
+          <div class="flex-item character-item">
+            <a class="thumbnail select" id="${data['slug']}" data-name="${data['name']}">
+              <img src="img/char/${data['slug']}.png" alt="${data['name']}">
+              <div class="caption">
+                <h3>"${data['name']}" the ${data['food']}</h3>
+              </div>
+            </a>
+          </div>`
+    let $new = $(html);
+    $('#character-container').append($new);
+
+    $new.click(function() {
+      socket.emit('BROADCAST', {
+        type: 'CHAR PLAYER',
+        slug: data['slug']
+      });
+
+      ControllerChangeCharacter(data['slug']);
+      $('#character-selection').text(data['name']);
+
+      if(curChar != '') {
+        characters[curChar].removeClass('selected');
+      }
+      $new.addClass('selected');
+      curChar = data['slug']
+    });
+
+    characters[data['slug']] = $new;
   });
 
 
@@ -298,4 +397,5 @@ $(() => {
       $('#select-stage').val(selection);
     }
   }
+
 });

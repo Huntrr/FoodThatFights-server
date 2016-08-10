@@ -2,7 +2,7 @@ import {GetAction, rerender} from './canvas.js';
 import {SendUpdate} from './networker.js';
 import _ from 'underscore';
 
-const debug = true;
+const debug = false;
 
 let state = {};
 
@@ -145,8 +145,8 @@ if(debug) {
 let update = (data) => {
   state = _.extend({}, state, data);
   
+  window.dispatchEvent(new Event('resize'));
   if(debug) {
-    window.dispatchEvent(new Event('resize'));
     ctx.fillStyle="#000000";
     ctx.font = "10px Arial";
     if(state.topLeft !== null) {
