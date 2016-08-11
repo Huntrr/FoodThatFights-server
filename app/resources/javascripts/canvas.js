@@ -1,8 +1,8 @@
-const TL = "#FF0000"; //red
-const BL = "#FFFF00"; //yellow
-const TR = "#0000FF"; //blue
-const BR = "#00FF00"; //green
-const C  = "#00FFFF";
+const TL = "#AA0000"; //red
+const BL = "#AAAA00"; //yellow
+const TR = "#0000AA"; //blue
+const BR = "#00AA00"; //green
+const C  = "#00AAAA";
 
 const VERTICAL_SIZE = 0.5;
 const HORIZONTAL_SIZE = 0.3;
