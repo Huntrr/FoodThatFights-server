@@ -193,6 +193,8 @@ $(() => {
   let updateLevel = () => updateOption('level', $('#select-stage').val());
 
   let updateMode = () => updateOption('mode', $('#select-mode').val());
+
+  let updateGravity = () => updateOption('gravity', $('#number-gravity').val());
     
 
   $('#checkbox-teams').change(updateTeams);
@@ -204,6 +206,7 @@ $(() => {
   $('#checkbox-condiments').change(updateCondiments);
   $('#select-stage').change(updateLevel);
   $('#select-mode').change(updateMode);
+  $('#number-gravity').change(updateGravity);
 
 
 
@@ -363,6 +366,7 @@ $(() => {
     let stock = localStorage.getItem('stock');
     let time = localStorage.getItem('time');
     let mode = localStorage.getItem('mode');
+    let gravity = localStorage.getItem('gravity');
     let damage = localStorage.getItem('damageRatio');
     let condiments = JSON.parse(localStorage.getItem('condiments'));
     let selection = localStorage.getItem('level');
@@ -395,6 +399,10 @@ $(() => {
 
     if(selection !== null) {
       $('#select-stage').val(selection);
+    }
+
+    if(gravity !== null) {
+      $('#number-gravity').val(gravity);
     }
   }
 
