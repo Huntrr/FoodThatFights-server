@@ -7,3 +7,5 @@
 0.2.1: Audacious Apricot
 0.2.3: Acidic Apricot
 0.2.4: Agreeable Apricot
+0.2.5: Academic Apricot
+0.2.6: Absurd Apricot
