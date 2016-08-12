@@ -27,7 +27,7 @@ export let ControllerChangeCharacter = (slug) => {
   realBR = BR;
   realC = C;
 
-  if(slug === 'hotdog' || slug === 'mango') {
+  if(slug === 'hotdog' || slug === 'mango' || slug === 'chip') {
     realBL = TL; // full red on left side
     realTR = BR; // full green on other
   }
