@@ -9,3 +9,6 @@
 0.2.4: Agreeable Apricot
 0.2.5: Academic Apricot
 0.2.6: Absurd Apricot
+0.2.7: Articulate Apricot
+
+0.3.0: Antsy Anchovy

@@ -1,0 +1,38 @@
+body {
+  text-align: center;
+}
+
+h1 {
+  margin-bottom: -30px;
+  padding-bottom: 0;
+}
+
+h4 {
+  font-size: 20px;
+}
+
+h3 {
+  font-size: 24px;
+}
+
+p {
+  text-align: left;
+}
+
+p.console {
+  padding: 0;
+  margin: 0;
+  line-height: 1.3em;
+}
+
+.info {
+  color: #d33682;
+}
+
+.warn {
+  color: #b58900;
+}
+
+.error {
+  color: #dc322f;
+}
