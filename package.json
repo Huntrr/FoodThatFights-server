@@ -1,7 +1,7 @@
 {
   "name": "food-that-fights-waiter",
-  "version": "0.3.0",
-  "versionName": "Antsy Anchovy",
+  "version": "0.3.1",
+  "versionName": "Abrupt Anchovy",
   "description": "Server application for Food (that) Fights game. Handles mobile phone controller input.",
   "main": "app.js",
   "private": true,

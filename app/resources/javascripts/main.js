@@ -266,6 +266,7 @@ $(() => {
     updateTeams();
     updateCondiments();
     updateStock();
+    updateGravity();
     update();
   });
 
