@@ -22,7 +22,7 @@ No changes in current release candidate.
    spawning players)
  - Reduces cost to activate Say Cheese!'s cheese string
 
-# Fixed
+### Fixed
  - Fixed a bug where Tate's bombs no longer despawned on death
  - Fixed a bug where Say Cheese! was unable to swing when attached to
    rigidbodies
