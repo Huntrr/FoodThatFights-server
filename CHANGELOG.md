@@ -24,6 +24,8 @@ No changes in current release candidate.
 
 # Fixed
  - Fixed a bug where Tate's bombs no longer despawned on death
+ - Fixed a bug where Say Cheese! was unable to swing when attached to
+   rigidbodies
 
 
 ## No change log maintained for earlier versions
