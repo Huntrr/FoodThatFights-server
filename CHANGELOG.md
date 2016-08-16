@@ -5,6 +5,10 @@ All notable changes will be (to the best of my ability) documented here.
 ### Changed
  - Changed textures on the RoundTable model
 
+### Fixed
+ - Bug on Android where accelerometer data doesn't get sent to server
+ - Same bug, prevents Android users from jumping
+
 
 ## [0.3.1] - Abrupt Anchovy - 2016-08-15
 ### Added

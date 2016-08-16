@@ -30,6 +30,11 @@ export function handleCommon (io) {
       // this sets up client socket handler stuff
       handleClient(io, socket);
     });
+
+    socket.on('LOG', (data) => {
+      console.log('Got LOG request:');
+      console.log(data);
+    });
   });
 
   console.log('Handlers initialized');

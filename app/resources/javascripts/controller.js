@@ -169,7 +169,23 @@ let update = (data) => {
     }
   }
 
-  SendUpdate(state);
+  let revisedState = state;
+  if(state.acceleration) {
+    revisedState.acceleration = {
+      x: state.acceleration.x,
+      y: state.acceleration.y,
+      z: state.acceleration.z
+    };
+  }
+  if(state.rotation) {
+    revisedState.rotation = {
+      alpha: state.rotation.alpha,
+      beta: state.rotation.beta,
+      gamma: state.rotation.gamma
+    };
+  }
+
+  SendUpdate(revisedState);
 }
 
 
