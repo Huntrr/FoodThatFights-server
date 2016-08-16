@@ -2,6 +2,9 @@
 All notable changes will be (to the best of my ability) documented here.
 
 ## [Unreleased]
+### Added
+ - Support for home screen icons on iOS and Android
+
 ### Changed
  - Changed textures on the RoundTable model
 
