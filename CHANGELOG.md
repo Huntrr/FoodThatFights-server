@@ -2,15 +2,25 @@
 All notable changes will be (to the best of my ability) documented here.
 
 ## [Unreleased]
+No changes in the unreleased version.
+
+
+## [0.3.2] - Angry Anchovy - 2016-08-19
 ### Added
  - Support for home screen icons on iOS and Android
+ - Added an arrow and help text to the controller to help players orient
+   their phones
 
 ### Changed
  - Changed textures on the RoundTable model
+ - `LevelInfo` now supports setting of level-specific kill plane distances
+ - Camera stops tracking players when they are behind the camera
+ - Camera speed determined by how far it has to move to catch up to players
 
 ### Fixed
  - Bug on Android where accelerometer data doesn't get sent to server
  - Same bug, prevents Android users from jumping
+ - Fixed null pointer bug with Tot Bomb despawn
 
 
 ## [0.3.1] - Abrupt Anchovy - 2016-08-15

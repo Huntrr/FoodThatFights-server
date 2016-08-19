@@ -81,6 +81,18 @@ export let ControllerDraw = () => {
       }
     }
 
+    let point = (x, y) => {
+      if(!inverse) {
+        if(upside) {
+          return [width - x, height - y];
+        } else {
+          return [x, y];
+        }
+      } else {
+        return [y, window.innerHeight - x];
+      }
+    }
+
     ctx.fillStyle = realTL;
     rect(0, 0, x1, y1);
 
@@ -95,6 +107,47 @@ export let ControllerDraw = () => {
 
     ctx.fillStyle = realBR;
     rect(x2, y1, width, height);
+
+
+    ctx.fillStyle = '#000000';
+    ctx.beginPath();
+    let pts = [
+      point(width / 2 - 30, 80),
+      point(width / 2 + 30, 80),
+      point(width / 2 + 30, 40),
+      point(width / 2 + 50, 40),
+      point(width / 2, 10),
+      point(width / 2 - 50, 40),
+      point(width / 2 - 30, 40),
+      point(width / 2 - 30, 80)
+    ];
+
+    ctx.moveTo(pts[0][0], pts[0][1]);
+    for(let i = 0; i < pts.length; i++) {
+      ctx.lineTo(pts[i][0], pts[i][1]);
+    }
+    ctx.closePath();
+    ctx.fill();
+
+    ctx.save();
+    let pt = point(width / 2, 100);
+    ctx.translate(pt[0], pt[1]);
+    if(inverse) {
+      ctx.rotate(-Math.PI/2);
+    } else {
+      if(upside) {
+        ctx.rotate(Math.PI);
+      } else {
+        // no rotate
+      }
+    }
+    ctx.textAlign = "center";
+    ctx.font = "12px Arial";
+    ctx.fillText("arrow points at screen", 0, 0);
+    ctx.font = "20px Arial";
+    ctx.fillText("press here to", 0, 60);
+    ctx.fillText("use your special", 0, 85);
+    ctx.restore();
   }
 }
 
