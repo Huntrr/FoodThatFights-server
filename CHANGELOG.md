@@ -2,7 +2,10 @@
 All notable changes will be (to the best of my ability) documented here.
 
 ## [Unreleased]
-No changes in the unreleased version.
+### Changed
+ - Decoupled gamemode data from phone client so the Unity server can dictate
+   available gamemodes (makes modes more accessible to a future modding
+   update and makes it easier for me to add new modes)
 
 
 ## [0.3.2] - Angry Anchovy - 2016-08-19

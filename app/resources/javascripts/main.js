@@ -16,6 +16,7 @@ let curLevel = '';
 let characters = {};
 let curChar = '';
 let code = '';
+let gettingData = false;
 
 let screen = 'join-room';
 let screens = [
@@ -192,7 +193,11 @@ $(() => {
 
   let updateLevel = () => updateOption('level', $('#select-stage').val());
 
-  let updateMode = () => updateOption('mode', $('#select-mode').val());
+  let updateMode = () => {
+    if(!gettingData) {
+      updateOption('mode', $('#select-mode').val());
+    }
+  };
 
   let updateGravity = () => updateOption('gravity', $('#number-gravity').val());
     
@@ -262,7 +267,6 @@ $(() => {
     updateLevel();
     updateTime();
     updateDamage();
-    updateMode();
     updateTeams();
     updateCondiments();
     updateStock();
@@ -289,6 +293,8 @@ $(() => {
     characters = {};
     $('#character-container').html('');
     $('#level-container').html('');
+    $('#select-mode').html('');
+    gettingData = true;
   });
 
   socket.on('NEW LEVEL', (data) => {
@@ -354,6 +360,26 @@ $(() => {
     characters[data['slug']] = $new;
   });
 
+  socket.on('NEW MODE', (data) => {
+    $('#select-mode')
+      .append($('<option>', { value: data['slug'] })
+      .text(data['name'])); 
+  });
+
+  socket.on('DONE DATA', (data) => {
+    gettingData = false;
+
+    if (typeof(Storage) !== "undefined") {
+      let mode = localStorage.getItem('mode');
+      if(mode !== null) {
+        $('#select-mode').val(mode);
+        if(host) {
+          updateMode();
+        }
+      }
+    }
+  });
+
 
   // controller handoff
   controller(socket);
@@ -366,7 +392,6 @@ $(() => {
     let teams = JSON.parse(localStorage.getItem('teams'));
     let stock = localStorage.getItem('stock');
     let time = localStorage.getItem('time');
-    let mode = localStorage.getItem('mode');
     let gravity = localStorage.getItem('gravity');
     let damage = localStorage.getItem('damageRatio');
     let condiments = JSON.parse(localStorage.getItem('condiments'));
@@ -384,10 +409,6 @@ $(() => {
     if(time !== null) {
       $('#checkbox-time').prop('checked', time > 0);
       $('#number-time').val(time);
-    }
-
-    if(mode !== null) {
-      $('#select-mode').val(mode);
     }
 
     if(damage !== null) {
