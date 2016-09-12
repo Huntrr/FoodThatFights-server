@@ -2,10 +2,19 @@
 All notable changes will be (to the best of my ability) documented here.
 
 ## [Unreleased]
+Nothing yet
+
+
+## [0.3.3] - Adorable Anchovy - 2016-09-12
+### Added
+ - New stage: The Pantry (shelves)
+
 ### Changed
  - Decoupled gamemode data from phone client so the Unity server can dictate
    available gamemodes (makes modes more accessible to a future modding
    update and makes it easier for me to add new modes)
+ - Overhauled camera zoom movement. Should get a better experience with >1
+   players now.
 
 
 ## [0.3.2] - Angry Anchovy - 2016-08-19
