@@ -2,7 +2,9 @@
 All notable changes will be (to the best of my ability) documented here.
 
 ## [Unreleased]
-Nothing yet
+### Changed
+ - Walls widened in The Pantry
+ - Camera shifted back in The Pantry
 
 
 ## [0.3.3] - Adorable Anchovy - 2016-09-12
